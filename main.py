@@ -136,7 +136,8 @@ def main():
         print(f"{name}: score={total} quantified={quantified} "
               f"coverage={coverage}/8 load={load:.1f}% batch={batch:.2f}g "
               f"chars={len(text)} checks={checks}")
-    ranked.sort(key=lambda r: r[0], reverse=True)
+    # Deterministic winner: highest score, then name as tie-break.
+    ranked.sort(key=lambda r: (-r[0], r[1]))
     total, name, text, quantified, coverage, load, batch, checks = ranked[0]
     assert 1 <= len(text) <= 1000, len(text)
     assert quantified >= 10, quantified
